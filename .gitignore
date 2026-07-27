@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+APIKEY.txt
+TOAPIS_APIKEY.txt
+MODEL_CONFIG.local.md
+OSS_CONFIG.local.md
+output/
+test/results/
+*.log
+.DS_Store
+Thumbs.db
