@@ -190,6 +190,7 @@ V2V 编辑对不能只按「视频清晰、编辑自然」验收，须同时满�
 - **禁止首帧图生视频（硬性）**：主路径与 Kling 专项测试一律读取/上传**整段源视频**做真·V2V；不得把「抽首帧 / image_list 首帧 / 图生视频」当作编辑输入。用户说「两条样本测试」= 两个源视频，不是两张图。曾误加首帧抽取对照，已纠正并记入本条以防再犯。
 - 专项测试脚本：`test/test_kling_add_person.py`（全视频增加人物）；结果保留在 `test/results/`。
 - 凭据：优先环境变量；其次项目内 `APIKEY.txt`（Qwen / DashScope）、`TOAPIS_APIKEY.txt`（ToAPIs）；再次才是外部 `配置.md`。密钥文件已 gitignore，整包移植时须手动带上。Qwen Base URL 默认 DashScope compatible-mode；ToAPIs 视频模型以 `env.py` 的 `V2V_VIDEO_MODEL`（`kling-video-o1`）为准。移植自检：`pip install -r requirements.txt` → `python pipeline.py check-config --skip-video-probe`。
-- 根目录简洁：不新增无用说明文档；说明进 `AGENTS.md` 或 `docs/`（展示样例视频放 `docs/showcase/`）。
+- 根目录简洁：不新增无用说明文档；说明进 `AGENTS.md` 或 `docs/`（展示样例视频放 `docs/showcase/`；README 用首帧预览图，MP4 仅作下载链接——GitHub 不渲染内嵌 `<video>`）。
 - GitHub 对外名建议：**aether-v2v**（见 README 品牌表述）；本地已初始化 git 仓库。
+- **禁止主动推送 GitHub（硬性）**：未经用户明确指示，**不要**向 GitHub 推送 / 上传更新——不要主动 `git push`、不要主动创建/更新 Release、不要主动改 remote 后推送。仅当用户明确要求 push / 上传时才执行。
 )

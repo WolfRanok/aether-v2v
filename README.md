@@ -31,7 +31,7 @@ Source Video ──► VL Instruction Synth ──► Kling O1 True V2V ──�
 
 ## Showcase
 
-以下样例均为本流水线产出（原片 → 编辑结果）。GitHub 网页可直接播放；若预览失败请点击文件下载本地查看。
+以下样例均为本流水线产出（原片 → 编辑结果）。GitHub README **不支持内嵌 `<video>` 播放**，因此此处展示首帧预览图；完整 MP4 可通过下方链接下载本地查看。
 
 ### 01 · 增加实体 — 自然加入一名人物
 
@@ -39,9 +39,9 @@ Source Video ──► VL Instruction Synth ──► Kling O1 True V2V ──�
 
 | Original | Result |
 |:--------:|:------:|
-| <video src="docs/showcase/01_add_person/original.mp4" controls width="100%"></video> | <video src="docs/showcase/01_add_person/result.mp4" controls width="100%"></video> |
+| ![Original](docs/showcase/01_add_person/original_preview.jpg) | ![Result](docs/showcase/01_add_person/result_preview.jpg) |
 
-[Original](docs/showcase/01_add_person/original.mp4) · [Result](docs/showcase/01_add_person/result.mp4)
+[Original.mp4](docs/showcase/01_add_person/original.mp4) · [Result.mp4](docs/showcase/01_add_person/result.mp4)
 
 ### 02 · 材质修改 — 磨砂琥珀花瓶
 
@@ -49,19 +49,19 @@ Source Video ──► VL Instruction Synth ──► Kling O1 True V2V ──�
 
 | Original | Result |
 |:--------:|:------:|
-| <video src="docs/showcase/02_amber_vase/original.mp4" controls width="100%"></video> | <video src="docs/showcase/02_amber_vase/result.mp4" controls width="100%"></video> |
+| ![Original](docs/showcase/02_amber_vase/original_preview.jpg) | ![Result](docs/showcase/02_amber_vase/result_preview.jpg) |
 
-[Original](docs/showcase/02_amber_vase/original.mp4) · [Result](docs/showcase/02_amber_vase/result.mp4)
+[Original.mp4](docs/showcase/02_amber_vase/original.mp4) · [Result.mp4](docs/showcase/02_amber_vase/result.mp4)
 
-### 03 · 增加视觉特效 — 暖光漂浮落叶
+### 03 · 材质修改 — 流光丝绸衬衫
 
-> *在背景林木周围增加半透明暖黄发光落叶，随风缓缓飘落并与人物产生轻微互动。*
+> *将男子的白色衬衫材质修改为轻薄半透明的流光丝绸材质，随着他的行走，衬衫表面泛起柔和的珠光光泽，同时保持自然的衣物垂坠感。*
 
 | Original | Result |
 |:--------:|:------:|
-| <video src="docs/showcase/03_glowing_leaves/original.mp4" controls width="100%"></video> | <video src="docs/showcase/03_glowing_leaves/result.mp4" controls width="100%"></video> |
+| ![Original](docs/showcase/03_silk_shirt/original_preview.jpg) | ![Result](docs/showcase/03_silk_shirt/result_preview.jpg) |
 
-[Original](docs/showcase/03_glowing_leaves/original.mp4) · [Result](docs/showcase/03_glowing_leaves/result.mp4)
+[Original.mp4](docs/showcase/03_silk_shirt/original.mp4) · [Result.mp4](docs/showcase/03_silk_shirt/result.mp4)
 
 ---
 
