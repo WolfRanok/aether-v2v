@@ -6,9 +6,9 @@ import argparse
 import sys
 from pathlib import Path
 
-# 保证从任意工作目录启动时都能 import env 与 src/v2v
+# 保证从任意工作目录启动时都能 import env 与 scr/v2v
 _ROOT = Path(__file__).resolve().parent
-_SRC = _ROOT / "src"
+_SRC = _ROOT / "scr"
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 if str(_SRC) not in sys.path:

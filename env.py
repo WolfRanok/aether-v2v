@@ -48,6 +48,210 @@ V2V_KLING_MIN_DURATION_SECONDS = float(os.getenv("V2V_KLING_MIN_DURATION_SECONDS
 V2V_KLING_MAX_DURATION_SECONDS = float(os.getenv("V2V_KLING_MAX_DURATION_SECONDS", "10"))
 
 
+# ---------------------------------------------------------------------------
+# 多数据集视频技术筛选
+# ---------------------------------------------------------------------------
+
+# 视频筛选默认输出根目录；实际目录为 data/<输入目录最后一级名称>。
+VIDEO_FILTER_OUTPUT_ROOT = PROJECT_ROOT / "data"
+
+# 递归识别为候选视频的扩展名；非 MP4 会按当前采购标准记录为格式不合格。
+VIDEO_FILTER_EXTENSIONS = (".mp4", ".mov", ".webm", ".mkv", ".avi")
+
+# 筛选状态、运行摘要和临时文件目录，位于输出目录内以便整包迁移。
+VIDEO_FILTER_STATE_DIRNAME = ".state"
+
+# 当前阶段要求的输出视频宽度（像素），后续可通过环境变量扩展。
+VIDEO_FILTER_TARGET_WIDTH = int(os.getenv("VIDEO_FILTER_TARGET_WIDTH", "1920"))
+
+# 当前阶段要求的输出视频高度（像素），后续可通过环境变量扩展。
+VIDEO_FILTER_TARGET_HEIGHT = int(os.getenv("VIDEO_FILTER_TARGET_HEIGHT", "1080"))
+
+# 源视频允许的最短时长（秒，含边界）。
+VIDEO_FILTER_MIN_DURATION_SECONDS = float(
+    os.getenv("VIDEO_FILTER_MIN_DURATION_SECONDS", "5")
+)
+
+# 源视频允许的最长时长（秒，含边界）。
+VIDEO_FILTER_MAX_DURATION_SECONDS = float(
+    os.getenv("VIDEO_FILTER_MAX_DURATION_SECONDS", "15")
+)
+
+# 优先筛选时长区间下限（秒，含边界）。
+VIDEO_FILTER_PREFERRED_MIN_DURATION_SECONDS = float(
+    os.getenv("VIDEO_FILTER_PREFERRED_MIN_DURATION_SECONDS", "8")
+)
+
+# 优先筛选时长区间上限（秒，含边界）。
+VIDEO_FILTER_PREFERRED_MAX_DURATION_SECONDS = float(
+    os.getenv("VIDEO_FILTER_PREFERRED_MAX_DURATION_SECONDS", "12")
+)
+
+# 源视频最低帧率；当前明确拒绝 23.976 FPS。
+VIDEO_FILTER_MIN_FPS = float(os.getenv("VIDEO_FILTER_MIN_FPS", "24"))
+
+# 居中裁剪允许丢弃的最大画面面积比例；0.05 表示 5%。
+VIDEO_FILTER_MAX_CROP_FRACTION = float(
+    os.getenv("VIDEO_FILTER_MAX_CROP_FRACTION", "0.05")
+)
+
+# 技术探测与完整解码的默认并发数。
+VIDEO_FILTER_WORKERS = int(os.getenv("VIDEO_FILTER_WORKERS", "4"))
+
+# FFmpeg 转换高分辨率素材时使用的 H.264 CRF；数值越小质量越高、文件越大。
+VIDEO_FILTER_FFMPEG_CRF = int(os.getenv("VIDEO_FILTER_FFMPEG_CRF", "18"))
+
+# FFmpeg H.264 编码速度与压缩率预设。
+VIDEO_FILTER_FFMPEG_PRESET = os.getenv("VIDEO_FILTER_FFMPEG_PRESET", "medium")
+
+# 连续黑画面达到该时长（秒）时判定为明显黑帧缺陷。
+VIDEO_FILTER_BLACK_DURATION_SECONDS = float(
+    os.getenv("VIDEO_FILTER_BLACK_DURATION_SECONDS", "0.25")
+)
+
+# 感知近重复比较允许的最大时长差（秒）；近重复只标记，不自动淘汰。
+VIDEO_FILTER_NEAR_DUP_DURATION_TOLERANCE = float(
+    os.getenv("VIDEO_FILTER_NEAR_DUP_DURATION_TOLERANCE", "0.5")
+)
+
+# 三张关键帧 dHash 的平均汉明距离阈值；越小表示判定越严格。
+VIDEO_FILTER_NEAR_DUP_HAMMING_THRESHOLD = float(
+    os.getenv("VIDEO_FILTER_NEAR_DUP_HAMMING_THRESHOLD", "8")
+)
+
+
+# ---------------------------------------------------------------------------
+# 视频数据分片下载
+# ---------------------------------------------------------------------------
+
+# 各下载来源的统一根目录；入口从任意工作目录启动时仍定位到项目根目录。
+VIDEO_DOWNLOAD_ROOT = PROJECT_ROOT / "download_data"
+
+# 下载入口未传 --source 时使用的数据源名称；名称必须已在下载器注册表中注册。
+VIDEO_DOWNLOAD_DEFAULT_SOURCE = os.getenv("VIDEO_DOWNLOAD_DEFAULT_SOURCE", "acav100m")
+
+# 同时下载的分片数量；单个 ACAV100M 分片约 2 GB，默认 1 避免抢占磁盘和带宽。
+VIDEO_DOWNLOAD_WORKERS = int(os.getenv("VIDEO_DOWNLOAD_WORKERS", "1"))
+
+# 获取远端归档清单时允许等待的最长秒数。
+VIDEO_DOWNLOAD_MANIFEST_TIMEOUT_SECONDS = int(
+    os.getenv("VIDEO_DOWNLOAD_MANIFEST_TIMEOUT_SECONDS", "60")
+)
+
+# ACAV100M 在 Hugging Face 上的数据集仓库标识。
+ACAV100M_REPO_ID = os.getenv("ACAV100M_REPO_ID", "mignonjia/acav100m")
+
+# ACAV100M 下载所使用的分支、标签或提交；默认跟随 main 的当前远端清单。
+ACAV100M_REVISION = os.getenv("ACAV100M_REVISION", "main")
+
+# ACAV100M 分片完整路径匹配规则；第一个捕获组用作数字排序键。
+ACAV100M_SHARD_PATTERN = os.getenv(
+    "ACAV100M_SHARD_PATTERN",
+    r"^shard_(\d{4})\.tar\.gz$",
+)
+
+# ACAV100M 原始压缩分片的落盘目录；下载器不会自动解压或删除压缩包。
+ACAV100M_DOWNLOAD_DIR = VIDEO_DOWNLOAD_ROOT / "acav100m"
+
+# uCO3D 官方完整数据在 Hugging Face 上的仓库标识。
+UCO3D_REPO_ID = os.getenv("UCO3D_REPO_ID", "facebook/uco3d")
+
+# uCO3D 下载所使用的 Hugging Face 分支、标签或提交。
+UCO3D_REVISION = os.getenv("UCO3D_REVISION", "main")
+
+# uCO3D 官方归档清单；用于动态取得 RGB 分片名称、大小及类别归属。
+UCO3D_ARCHIVE_MANIFEST_URL = os.getenv(
+    "UCO3D_ARCHIVE_MANIFEST_URL",
+    "https://raw.githubusercontent.com/facebookresearch/uco3d/main/"
+    "dataset_download/category_to_archives.json",
+)
+
+# uCO3D RGB 视频 ZIP 分片匹配规则；第一个捕获组用作数字排序键。
+UCO3D_RGB_SHARD_PATTERN = os.getenv(
+    "UCO3D_RGB_SHARD_PATTERN",
+    r"^part_rgb_videos_(\d{4})\.zip$",
+)
+
+# uCO3D 原始 RGB ZIP 分片目录；下载器只保存压缩包，不自动解压。
+UCO3D_DOWNLOAD_DIR = VIDEO_DOWNLOAD_ROOT / "uco3d"
+
+# SA-V 训练集 TAR 分片的默认落盘目录，与解压后的 sav_train 同处一层。
+SAV_DOWNLOAD_DIR = VIDEO_DOWNLOAD_ROOT / "SA-V"
+
+# SA-V 训练集最小分片编号（含边界）。
+SAV_DOWNLOAD_MIN_SHARD = int(os.getenv("SAV_DOWNLOAD_MIN_SHARD", "0"))
+
+# SA-V 训练集最大分片编号（含边界）。
+SAV_DOWNLOAD_MAX_SHARD = int(os.getenv("SAV_DOWNLOAD_MAX_SHARD", "55"))
+
+# SA-V TAR 文件名匹配规则；第一个捕获组作为分片编号。
+SAV_DOWNLOAD_SHARD_PATTERN = os.getenv(
+    "SAV_DOWNLOAD_SHARD_PATTERN",
+    r"^sav_(\d{3})\.tar$",
+)
+
+# SA-V CDN 建立 HTTP 连接时允许等待的最长秒数。
+SAV_DOWNLOAD_CONNECT_TIMEOUT_SECONDS = float(
+    os.getenv("SAV_DOWNLOAD_CONNECT_TIMEOUT_SECONDS", "20")
+)
+
+# SA-V CDN 单次读取数据时允许等待的最长秒数。
+SAV_DOWNLOAD_READ_TIMEOUT_SECONDS = float(
+    os.getenv("SAV_DOWNLOAD_READ_TIMEOUT_SECONDS", "120")
+)
+
+# SA-V 单个分片失败后的额外重试次数；3 表示首次请求外最多再试 3 次。
+SAV_DOWNLOAD_RETRIES = int(os.getenv("SAV_DOWNLOAD_RETRIES", "3"))
+
+# SA-V 下载重试的基础退避秒数，后续重试按指数倍增。
+SAV_DOWNLOAD_BACKOFF_SECONDS = float(
+    os.getenv("SAV_DOWNLOAD_BACKOFF_SECONDS", "2")
+)
+
+# SA-V 流式下载每次写入磁盘的字节数，避免大 TAR 占用内存。
+SAV_DOWNLOAD_CHUNK_SIZE = int(
+    os.getenv("SAV_DOWNLOAD_CHUNK_SIZE", str(8 * 1024 * 1024))
+)
+
+# OpenVidHD 在 Hugging Face 上的数据集仓库标识。
+OPENVIDHD_REPO_ID = os.getenv("OPENVIDHD_REPO_ID", "nkp37/OpenVid-1M")
+
+# OpenVidHD 下载所使用的分支、标签或提交。
+OPENVIDHD_REVISION = os.getenv("OPENVIDHD_REVISION", "main")
+
+# OpenVidHD 远端文件所在的仓库子目录。
+OPENVIDHD_REPO_PATH = os.getenv("OPENVIDHD_REPO_PATH", "OpenVidHD")
+
+# OpenVidHD 未拆分 ZIP 的完整路径规则；第一个捕获组是逻辑分片编号。
+OPENVIDHD_DIRECT_SHARD_PATTERN = os.getenv(
+    "OPENVIDHD_DIRECT_SHARD_PATTERN",
+    r"^OpenVidHD/OpenVidHD_part_(\d+)\.zip$",
+)
+
+# OpenVidHD 大 ZIP 的物理分段规则；捕获组依次为逻辑编号和分段后缀。
+OPENVIDHD_SPLIT_SHARD_PATTERN = os.getenv(
+    "OPENVIDHD_SPLIT_SHARD_PATTERN",
+    r"^OpenVidHD/OpenVidHD_part_(\d+)_part_([a-z]+)$",
+)
+
+# OpenVidHD 分片到视频文件名的官方映射文件路径；该文件不计入 --count。
+OPENVIDHD_MANIFEST_PATH = os.getenv(
+    "OPENVIDHD_MANIFEST_PATH",
+    "OpenVidHD/OpenVidHD.json",
+)
+
+# OpenVidHD 完整逻辑 ZIP 的落盘目录；下载器不会自动解压。
+OPENVIDHD_DOWNLOAD_DIR = VIDEO_DOWNLOAD_ROOT / "openvidhd"
+
+# OpenVidHD 物理分段和拼接中间文件的隐藏目录名；成功后删除实际分段文件。
+OPENVIDHD_TEMP_DIRNAME = os.getenv("OPENVIDHD_TEMP_DIRNAME", ".openvidhd_parts")
+
+# 合并 OpenVidHD 分段时每次读写的字节数，避免把约 50 GB 归档读入内存。
+OPENVIDHD_MERGE_BUFFER_BYTES = int(
+    os.getenv("OPENVIDHD_MERGE_BUFFER_BYTES", str(16 * 1024 * 1024))
+)
+
+
 # Qwen 与 ToAPIs 使用独立密钥文件；环境变量优先，文件均被 .gitignore 排除。
 API_KEY_FILE = PROJECT_ROOT / "APIKEY.txt"
 TOAPIS_API_KEY_FILE = PROJECT_ROOT / "TOAPIS_APIKEY.txt"
@@ -91,8 +295,8 @@ V2V_VL_TEMPERATURE = float(os.getenv("V2V_VL_TEMPERATURE", "0.7"))
 # nucleus sampling；与温度配合控制多样性。
 V2V_VL_TOP_P = float(os.getenv("V2V_VL_TOP_P", "0.95"))
 
-# 单次 VL 调用生成的候选指令条数；落盘前再随机选 1 条。
-V2V_VL_INSTRUCTION_CANDIDATES = int(os.getenv("V2V_VL_INSTRUCTION_CANDIDATES", "3"))
+# 单次 VL 调用生成的候选指令条数；落盘前再随机选 1 条。默认 4。
+V2V_VL_INSTRUCTION_CANDIDATES = int(os.getenv("V2V_VL_INSTRUCTION_CANDIDATES", "4"))
 
 
 # ---------------------------------------------------------------------------

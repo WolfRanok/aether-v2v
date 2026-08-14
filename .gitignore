@@ -8,7 +8,11 @@ TOAPIS_APIKEY.txt
 MODEL_CONFIG.local.md
 OSS_CONFIG.local.md
 output/
+download_data/
+data/SA-V/
+tmp/
 test/results/
 *.log
 .DS_Store
 Thumbs.db
+docs/html/下载链接.txt
